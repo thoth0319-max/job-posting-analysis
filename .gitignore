@@ -1,0 +1,12 @@
+.DS_Store
+.ipynb_checkpoints/
+.venv/
+__pycache__/
+.env
+.env.*
+assets/
+crawled_recruitment_posts_raw.csv
+01_cleaned_recruitment_posts.csv
+19_sentiword_sentiment_result.csv
+21_nrc_emotion_analysis_result.csv
+/[0-9][0-9]_*

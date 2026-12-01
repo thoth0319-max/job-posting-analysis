@@ -1,0 +1,8 @@
+beautifulsoup4
+jupyterlab
+kiwipiepy
+matplotlib
+pandas
+requests
+tqdm
+wordcloud
