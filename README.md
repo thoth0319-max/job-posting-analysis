@@ -49,11 +49,21 @@ jupyter lab
 | 파일 | 사용 단계 |
 |---|---|
 | `stopwords-ko.txt` | 불용어 제거 |
-| `NanumGothicBold.ttf` | 워드클라우드 |
+| `NanumGothicBold.ttf` | 워드클라우드 PNG (글꼴 파일이 없으면 HTML로 저장) |
 | `SentiWord_info.json` | SentiWord 감성 분석 |
 | `Korean-NRC-EmoLex.txt` | NRC 감정 분석 |
 
 저장소의 결과 파일로 기존 표본을 확인할 수 있습니다. 수집 시점이나 사이트 구조가 달라지면 새 실행 결과도 달라질 수 있습니다.
+
+## 코드 구조
+
+| 단계 | 위치 | 역할 |
+|---|---|---|
+| 수집 | `job_analysis/collection.py` | 사이트 순회, 응답 파싱, URL 중복 제거, CSV 저장 |
+| 전처리 | `job_analysis/preprocessing.py` | 정제, Kiwi 명사 추출, 불용어 처리 |
+| 분석 | `job_analysis/*_analysis.py` | 사이트·키워드 비교, TF-IDF, 감성·감정, 자격증·역량 집계 |
+| 시각화 | `job_analysis/visualization.py` | 집계 결과로 워드클라우드와 감정 막대그래프 생성 |
+| 실행 | `job_posting_analysis.ipynb` | 데이터와 보조 자료 경로 설정, 단계별 함수 호출과 결과 표시 |
 
 
 ## 리팩터링 기록
@@ -73,4 +83,18 @@ jupyter lab
 
 수집기 전체 실행 시간, 저장 전 중복률, 요청 성공률과 실패율은 당시 로그가 없어 측정값이 없습니다. 기록 시각으로 환산한 속도는 실행 시간 벤치마크와 별도로 봅니다.
 
-- 수집 단계에서 요청과 파서를 `job_analysis/collection.py`로 이동했습니다. 동일한 모의 응답으로 이전 코드와 요청 순서 및 CSV 필드를 비교했습니다. 기록 시각은 비교에서 제외했습니다.
+### 단계별 변경 이력
+
+1. 수집 로직 분리와 기준 수집본 저장 [PR #1](https://github.com/thoth0319-max/job-posting-analysis/pull/1)
+2. 전처리와 CSV 입출력 분리 [PR #2](https://github.com/thoth0319-max/job-posting-analysis/pull/2)
+3. 분석 로직을 주제별 모듈로 분리 [PR #3](https://github.com/thoth0319-max/job-posting-analysis/pull/3)
+4. 시각화 분리와 리팩터링 검증 정리 [PR #4](https://github.com/thoth0319-max/job-posting-analysis/pull/4)
+
+수집은 4개 플랫폼의 동일한 모의 응답으로 비교했습니다. 이전 코드와 요청 4,880개의 순서와 결과 4행이 일치했습니다. 결과 행의 수집 시각은 비교 대상에서 제외했습니다.
+
+전처리부터 시각화까지는 동일한 기준 CSV와 보조 자료로 원본과 리팩터링 버전을 실행했습니다. 산출 CSV 27개가 바이트 단위로 일치했고 PNG 5개의 생성과 열기를 확인했습니다. 워드클라우드의 배치는 난수에 따라 달라집니다.
+
+### 다음 비교에서 기록할 지표
+
+- **성능** — 같은 입력 조건에서 순차 수집과 병렬 수집의 전체 실행 시간, 분당 고유 공고 저장 건수를 비교합니다. 요청 성공률은 전체 요청 시도 중 정상 응답 비율로 기록하고 실패율은 타임아웃, HTTP 오류, 파싱 오류를 나눠 기록합니다.
+- **데이터 품질** — 중복 제거 전 후보 중 중복 비율, 플랫폼·검색어별 건수, 실제 상세 본문 비율을 기록합니다. 기준 수집본과 새 수집본을 날짜별로 보관해 같은 기준으로 비교합니다.
