@@ -2,15 +2,18 @@
 
 사람인, 잡코리아, 원티드, 잡플래닛의 채용 검색 결과를 수집하고, Kiwi 형태소 분석기로 공고 제목과 수집 텍스트의 주요 단어를 분석한 프로젝트입니다.
 
+## 실행 없이 결과 보기
+
+아래 파일을 GitHub에서 바로 열어볼 수 있습니다. 모두 2026년 6월 14일에 수집한 표본을 바탕으로 합니다.
+
+| 파일 | 확인할 수 있는 내용 |
+|---|---|
+| [원본 수집 CSV](data/baseline_2026-06-14.csv) | 서로 다른 URL 4,018개의 제목, 수집 사이트, 검색어, 수집 시각과 수집된 텍스트 |
+| [플랫폼별 수집 건수](results/04_collection_count_by_site.csv) · [검색어별 수집 건수](results/09_collection_count_by_search_keyword.csv) | 표본이 어떤 플랫폼과 검색어에 집중되었는지 |
+| [제목 단어 빈도](results/02_title_top_words.csv) | 제목에서 추출한 단어의 등장 횟수. 마케팅 456회, 기획 384회, 영업 383회 |
+| [제목 워드클라우드](results/14_title_wordcloud_refined.png) | 불용어를 한 차례 더 제거한 뒤 제목에서 자주 등장한 단어를 시각화한 결과 |
+
 ![공고 제목에서 추출한 주요 단어 워드클라우드](results/14_title_wordcloud_refined.png)
-
-## 수집 결과
-
-2026년 6월 14일에 수집한 결과에는 서로 다른 URL 4,018개가 있습니다. 제목에서 자주 나온 단어는 마케팅(456회), 기획(384회), 영업(383회)입니다.
-
-- [플랫폼별 수집 건수](results/04_collection_count_by_site.csv)
-- [검색어별 수집 건수](results/09_collection_count_by_search_keyword.csv)
-- [제목 단어 빈도](results/02_title_top_words.csv)
 
 ## 데이터 품질 점검
 
