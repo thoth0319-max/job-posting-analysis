@@ -42,13 +42,7 @@ python -m pip install -r requirements.txt
 jupyter lab
 ```
 
-`job_posting_analysis.ipynb`의 수집 셀은 사이트에 직접 요청을 보냅니다. 이전 수집 CSV가 있다면 수집 셀 대신 노트북에서 다음 코드를 실행해 전처리부터 시작할 수 있습니다.
-
-```python
-import pandas as pd
-
-df = pd.read_csv("crawled_recruitment_posts_raw.csv", encoding="utf-8-sig", keep_default_na=False)
-```
+`job_posting_analysis.ipynb`를 프로젝트 폴더에서 열고 셀을 순서대로 실행하세요. 기본 입력은 [2026년 6월 14일 수집본](data/baseline_2026-06-14.csv)입니다. 새 수집이 필요한 경우 첫 코드 셀의 `RUN_CRAWLER`를 `True`로 바꾸면 별도의 로컬 CSV가 생성됩니다.
 
 전체 분석에 필요한 수업 자료는 저장소에 포함되어 있지 않습니다. 가지고 있는 파일을 `assets/`에 아래 이름으로 배치하세요.
 
@@ -60,3 +54,23 @@ df = pd.read_csv("crawled_recruitment_posts_raw.csv", encoding="utf-8-sig", keep
 | `Korean-NRC-EmoLex.txt` | NRC 감정 분석 |
 
 저장소의 결과 파일로 기존 표본을 확인할 수 있습니다. 수집 시점이나 사이트 구조가 달라지면 새 실행 결과도 달라질 수 있습니다.
+
+
+## 리팩터링 기록
+
+### 1차 기준선
+
+원본 수집본과 기존 순차 수집 정책을 기준으로 사용합니다. 나중에 성능이나 표본 구성을 변경할 때는 동일한 집계 기준으로 비교합니다.
+
+| 지표 | 기준선 |
+|---|---:|
+| 저장된 URL | 4,018개 |
+| 저장본 내 동일 URL | 0개 |
+| 상세 텍스트가 채워진 행 | 500개 (12.4%) |
+| 확인된 실제 상세 본문 | 0개 |
+| 첫 행과 마지막 행의 기록 시각 차이 | 9분 19초 |
+| 기록 시각 범위로 환산한 분당 저장 건수 | 약 431건 |
+
+수집기 전체 실행 시간, 저장 전 중복률, 요청 성공률과 실패율은 당시 로그가 없어 측정값이 없습니다. 기록 시각으로 환산한 속도는 실행 시간 벤치마크와 별도로 봅니다.
+
+- 수집 단계에서 요청과 파서를 `job_analysis/collection.py`로 이동했습니다. 동일한 모의 응답으로 이전 코드와 요청 순서 및 CSV 필드를 비교했습니다. 기록 시각은 비교에서 제외했습니다.
